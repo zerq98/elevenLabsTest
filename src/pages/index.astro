@@ -1,11 +1,64 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import VoiceAgent from '../components/VoiceAgent';
 ---
 
 <Layout>
-	<Welcome />
+	<main>
+		<h1>ElevenLabs Agent</h1>
+		<VoiceAgent client:only="react" />
+	</main>
 </Layout>
+
+<style is:global>
+	main {
+		min-height: 100%;
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		gap: 1rem;
+		padding: 1rem;
+		font-family: system-ui, sans-serif;
+		text-align: center;
+	}
+	.voice-agent {
+		display: grid;
+		justify-items: center;
+		gap: 0.5rem;
+	}
+	.voice-agent .timer {
+		margin: 0;
+		font-size: 3rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.voice-agent .agents {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.voice-agent .agents select {
+		font: inherit;
+		padding: 0.4rem 0.6rem;
+		max-width: 100%;
+	}
+	.voice-agent .agents select:disabled {
+		cursor: not-allowed;
+	}
+	.voice-agent .visualizer {
+		width: min(320px, 100%);
+		height: 64px;
+		color: #1a73e8;
+	}
+	.voice-agent button {
+		font: inherit;
+		padding: 0.75rem 1.5rem;
+		cursor: pointer;
+	}
+	.voice-agent button:disabled {
+		cursor: wait;
+		opacity: 0.6;
+	}
+	.voice-agent .error {
+		color: #b00020;
+	}
+</style>

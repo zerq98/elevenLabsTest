@@ -1,46 +1,20 @@
-# Astro Starter Kit: Basics
+# ElevenLabs voice agent (Astro + @elevenlabs/react)
 
-```sh
-npm create astro@latest -- --template basics
-```
+Main page (`/`) starts and ends a voice conversation with an ElevenLabs agent and shows its live duration.
+Connects to a **public** agent (authentication disabled in the ElevenLabs dashboard) with `agentId` + a fixed demo `userId` (`user_k7x2m9qp4tz8-mt`, in `src/components/VoiceAgent.tsx`); no API key involved.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Setup
 
-## 🚀 Project Structure
+1. `npm install`
+2. Copy `.env.template` to `.env`, fill `PUBLIC_ELEVENLABS_AGENTS` as `Name:agent_id,Other:agent_id2`.
+3. `astro dev --background` (or `npm run dev`), open `http://localhost:4321`.
 
-Inside of your Astro project, you'll see the following folders and files:
+Pick the agent on the page (locked while a conversation runs). After editing the list in `.env`, restart the dev server.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Commands
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command           | Action                                  |
+| :---------------- | :-------------------------------------- |
+| `npm run dev`     | Dev server at `localhost:4321`          |
+| `npm run build`   | Static production build to `./dist/`    |
+| `npm run preview` | Preview the build locally               |
